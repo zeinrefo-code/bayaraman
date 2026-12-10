@@ -21,5 +21,7 @@ against: if the code and the spec disagree, one of them is wrong.
 
 ## Documents
 
+- [`escrow.md`](escrow.md): BayarAman — UMKM payment escrow plus scheduled
+  supplier payments via ContractsLibrary linear vesting.
 - [`giftcard.md`](giftcard.md): the gift-card example protocol shipped with the
-  generated project. Replace it with your own protocol's spec.
+  generated project (being replaced by BayarAman).
