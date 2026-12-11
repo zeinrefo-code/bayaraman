@@ -1,4 +1,4 @@
-# Off-chain component (MeshJS) — GiftCard
+# Off-chain component (MeshJS) — BayarAman escrow + vesting
 # Part of bayaraman
 #
 # @meshsdk/core is pinned exactly in package.json. Since 1.9.2, MeshWallet
@@ -40,3 +40,9 @@ redeem txhash: _install
 
 clean:
     @rm -rf node_modules dist
+
+# Preprod dApp (frontend/): CIP-30 wallet + provider key supplied by whoever
+# runs it (page input or VITE_PROVIDER_KEY in ../.env.local). One command:
+#   just frontend   (from the repo root, or this Justfile directly)
+frontend: _install
+    @npm run --silent frontend

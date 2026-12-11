@@ -1,0 +1,126 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Length 2716 >>
+stream
+BT /FB 18 Tf 48 720 Td (BayarAman ? escrow pembayaran UMKM di Cardano) Tj ET
+BT /F 10 Tf 48 686 Td (Team scf7 ? Muhammad Refo Zein \(solo\), zeinrefo@gmail.com) Tj ET
+BT /F 10 Tf 48 671 Td (Cardano DevX Hackathon \(alwaystrue × Input Output\), 10?13 Dec 2026) Tj ET
+BT /F 10 Tf 48 656 Td (Repo: https://github.com/zeinrefo-code/bayaraman) Tj ET
+BT /FB 13 Tf 48 597 Td (Problem) Tj ET
+BT /F 10 Tf 48 563 Td (Small businesses \(UMKM\) in Indonesia routinely trade with people they have) Tj ET
+BT /F 10 Tf 48 548 Td (never met: a buyer pays first and hopes the goods arrive, or a seller ships) Tj ET
+BT /F 10 Tf 48 533 Td (first and hopes to be paid. Bank escrow / rekening bersama exists but is) Tj ET
+BT /F 10 Tf 48 518 Td (manual, slow, and priced for larger deals. Supplier payments in instalments) Tj ET
+BT /F 10 Tf 48 503 Td (\(termin\) have the same trust problem stretched over months.) Tj ET
+BT /FB 13 Tf 48 444 Td (Product) Tj ET
+BT /F 10 Tf 48 410 Td (BayarAman is a non-custodial payment escrow plus scheduled supplier) Tj ET
+BT /F 10 Tf 48 395 Td (payments on Cardano, built with cardano-init and ContractsLibrary:) Tj ET
+BT /F 10 Tf 48 361 Td (  - **Order escrow** \(own Aiken validator composing ContractsLibrary's) Tj ET
+BT /F 10 Tf 48 346 Td (pluggable-credential authorization\): the buyer locks ada for an order.) Tj ET
+BT /F 10 Tf 48 331 Td (On delivery both parties authorize release to the seller; both can cancel) Tj ET
+BT /F 10 Tf 48 316 Td (for a refund; after the deadline the buyer can always refund alone, so) Tj ET
+BT /F 10 Tf 48 301 Td (funds can never lock forever. Payouts are enforced on-chain against the) Tj ET
+BT /F 10 Tf 48 286 Td (total locked, so settling several escrows in one transaction cannot) Tj ET
+BT /F 10 Tf 48 271 Td (double-satisfy a payout.) Tj ET
+BT /F 10 Tf 48 256 Td (  - **Scheduled supplier payments**: the ContractsLibrary linear-vesting) Tj ET
+BT /F 10 Tf 48 241 Td (contract used as-is ? lock once, the supplier claims the vested portion) Tj ET
+BT /F 10 Tf 48 226 Td (over time, the business recovers any remainder after the recovery time.) Tj ET
+BT /F 10 Tf 48 211 Td (  - **Frontend**: `just frontend` serves a preprod dApp \(CIP-30 wallet,) Tj ET
+BT /F 10 Tf 48 196 Td (provider key supplied by whoever runs it\) for lock / release / cancel /) Tj ET
+BT /F 10 Tf 48 181 Td (timeout refund, including partial co-signing for the two-party actions.) Tj ET
+BT /F 10 Tf 48 147 Td (Because buyer and seller are pluggable credentials, a single key works) Tj ET
+BT /F 10 Tf 48 132 Td (today and a multisig or smart wallet can take either role later without) Tj ET
+BT /F 10 Tf 48 117 Td (changing the validators.) Tj ET
+BT /FB 13 Tf 48 58 Td (Status \(honest\)) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 9 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F 1 0 R /FB 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 2983 >>
+stream
+BT /F 10 Tf 48 736 Td (  - Validators compiled and unit-tested in Aiken \(escrow success/failure) Tj ET
+BT /F 10 Tf 48 721 Td (paths for release, mutual cancel, timeout refund\).) Tj ET
+BT /F 10 Tf 48 706 Td (  - MeshJS off-chain builders \(lock / release / cancel / refund\) unit-tested) Tj ET
+BT /F 10 Tf 48 691 Td (against the bundled blueprint; ContractsLibrary vesting builders) Tj ET
+BT /F 10 Tf 48 676 Td (re-exported. The vesting script compiled from this repo is byte-identical) Tj ET
+BT /F 10 Tf 48 661 Td (to the library's pinned script.) Tj ET
+BT /F 10 Tf 48 646 Td (  - Preprod script addresses are listed in the README. A live preprod) Tj ET
+BT /F 10 Tf 48 631 Td (transaction still needs a funded preprod wallet plus a provider key,) Tj ET
+BT /F 10 Tf 48 616 Td (which the team did not have during the hacking phase; no preprod) Tj ET
+BT /F 10 Tf 48 601 Td (transaction hash is claimed.) Tj ET
+BT /F 10 Tf 48 586 Td (  - No users, revenue, or partnerships yet. This is a hackathon build.) Tj ET
+BT /FB 13 Tf 48 527 Td (Why Cardano / why now) Tj ET
+BT /F 10 Tf 48 493 Td (Low, predictable fees make small-ticket escrow viable; eUTxO makes the) Tj ET
+BT /F 10 Tf 48 478 Td (payout invariants above straightforward to enforce and audit; and) Tj ET
+BT /F 10 Tf 48 463 Td (ContractsLibrary's authorization pattern means BayarAman inherits a) Tj ET
+BT /F 10 Tf 48 448 Td (standard, composable way to plug in multisig/smart-wallet approval as) Tj ET
+BT /F 10 Tf 48 433 Td (UMKM wallets mature. cardano-init gave a tested monorepo \(Aiken + MeshJS +) Tj ET
+BT /F 10 Tf 48 418 Td (Yaci DevKit\) from the first commit.) Tj ET
+BT /FB 13 Tf 48 359 Td (Business model \(plan, not yet operating\)) Tj ET
+BT /F 10 Tf 48 325 Td (  - A small percentage fee on released escrows, charged transparently in the) Tj ET
+BT /F 10 Tf 48 310 Td (transaction \(target: well under the cost of manual rekening bersama for) Tj ET
+BT /F 10 Tf 48 295 Td (small orders\), with the on-chain payout rule extended to split fee and) Tj ET
+BT /F 10 Tf 48 280 Td (seller payout atomically.) Tj ET
+BT /F 10 Tf 48 265 Td (  - Paid add-ons for businesses: scheduled-payment dashboards, invoice /) Tj ET
+BT /F 10 Tf 48 250 Td (order-reference indexing and receipts, and multi-branch approval via) Tj ET
+BT /F 10 Tf 48 235 Td (script credentials.) Tj ET
+BT /F 10 Tf 48 220 Td (  - Distribution through the team's existing UMKM web-services channel) Tj ET
+BT /F 10 Tf 48 205 Td (\(website packages for small shops\), offering BayarAman checkout as an) Tj ET
+BT /F 10 Tf 48 190 Td (add-on rather than a standalone sale.) Tj ET
+BT /FB 13 Tf 48 131 Td (Roadmap) Tj ET
+BT /F 10 Tf 48 97 Td (1. Live preprod end-to-end \(lock ? release, lock ? timeout refund\) and a) Tj ET
+BT /F 10 Tf 48 82 Td (hosted frontend.) Tj ET
+BT /F 10 Tf 48 67 Td (2. Fee split in the validator + token \(stablecoin\) escrow support ? the) Tj ET
+BT /F 10 Tf 48 52 Td (current version escrows lovelace only, documented as a limitation.) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 9 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F 1 0 R /FB 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 563 >>
+stream
+BT /F 10 Tf 48 755 Td (3. Pilot with a handful of UMKM sellers on mainnet with small order sizes,) Tj ET
+BT /F 10 Tf 48 740 Td (measuring completion rate and dispute rate before scaling.) Tj ET
+BT /F 10 Tf 48 725 Td (4. Multisig / smart-wallet authorization for businesses that need) Tj ET
+BT /F 10 Tf 48 710 Td (two-person approval.) Tj ET
+BT /FB 13 Tf 48 651 Td (Ask) Tj ET
+BT /F 10 Tf 48 617 Td (Judging on technical execution and completion; beyond the prize, Demeter /) Tj ET
+BT /F 10 Tf 48 602 Td (mainnet support would go directly to step 1?2 above.) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 9 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F 1 0 R /FB 2 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R] /Count 3 >>
+endobj
+10 0 obj
+<< /Type /Catalog /Pages 9 0 R >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000002922 00000 n 
+0000003057 00000 n 
+0000006092 00000 n 
+0000006227 00000 n 
+0000006841 00000 n 
+0000006976 00000 n 
+0000007045 00000 n 
+trailer
+<< /Size 11 /Root 10 0 R >>
+startxref
+7095
+%%EOF

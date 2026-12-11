@@ -27,15 +27,40 @@ the protocol specification and invariants.
 
 ## Deployment (preprod)
 
-Validators target Cardano **preprod**. Script addresses and policy IDs are
-listed here once deployed:
+Validators target Cardano **preprod**. Both are spend validators with no
+parameters, so their script addresses are fully determined by the compiled
+code in `blueprint/plutus.json` (reproduce with `escrowScriptAddress(0)` /
+`vestingScriptAddress(0)` from the off-chain package). There is no minting
+policy in BayarAman itself, so there are no policy IDs to list.
 
-| Contract | Script address (preprod) | Policy ID |
-|---|---|---|
-| Escrow | _deploying_ | — (spend validator) |
-| Linear vesting | _deploying_ | — (spend validator) |
+| Contract | Script hash | Script address (preprod) | Policy ID |
+|---|---|---|---|
+| Escrow | `73f94f91b16dc25c4937b36612eeeaecdbb73e1307e12ae92035b6aa` | `addr_test1wpeljnu3k9kuyhzfx7ekvyhwatkdhde7zvr7z2hfyq6md2su794m2` | — (spend validator) |
+| Linear vesting | `22de5b9b3db7c2e9f7cef943d5c8a6e667193114328c9676276a8bb1` | `addr_test1wq3dukum8kmu960hemu584wg5mnxwxf3zsege9nkya4ghvg0mmkaq` | — (spend validator) |
 
-## Architecture
+The linear-vesting script compiled from this repo is byte-identical to the
+one pinned in `@contracts-library/meshjs` 0.2.0, so the library builders
+target exactly the address above.
+
+Status, honestly: the validators are compiled, unit-tested (Aiken), and the
+off-chain builders are unit-tested against the bundled blueprint. A live
+preprod lock/release transaction still needs a funded preprod wallet plus a
+provider key (Demeter/Blockfrost); neither was available to the team during
+the hacking phase, so no preprod transaction hash is claimed here. The
+frontend below runs against preprod as soon as the person running it pastes
+their own provider key.
+
+## Frontend (preprod)
+
+```bash
+just frontend   # serves the BayarAman dApp on http://localhost:5173
+```
+
+Copy `.env.example` to `.env.local` if you want to prefill
+`VITE_PROVIDER_KEY`, or paste a preprod provider key (Blockfrost or Demeter)
+into the page — it is kept in the browser only. Connect a CIP-30 wallet set
+to preprod, then lock an escrow, release/cancel it with both parties'
+signatures, or refund it after the deadline.
 
 ## Architecture
 
@@ -47,7 +72,9 @@ bayaraman/
 ├── off-chain/                  # MeshJS (TypeScript)
 ├── devnet/                     # Yaci DevKit (TypeScript)
 ├── blueprint/                  # CIP-57 Plutus blueprint (drop or build plutus.json here)
+├── off-chain/frontend/         # Preprod dApp (Vite + CIP-30), served by `just frontend`
 ├── spec/                       # Protocol specification (plain Markdown)
+├── pitch.pdf                   # Business pitch (also in the final commit)
 └── README.md
 ```
 
@@ -93,9 +120,9 @@ just test-integration
 
 ## Network
 
-The active network is controlled by a single variable — `CARDANO_NETWORK` in [`.env`](.env) — which every component reads at runtime. This project is generated for **preview**:
+The active network is controlled by a single variable — `CARDANO_NETWORK` in [`.env`](.env) — which every component reads at runtime. This project targets **preprod**:
 
 ```bash
-CARDANO_NETWORK=preview
+CARDANO_NETWORK=preprod
 ```
 To target a different network, edit that one line to `preview`, `preprod`, or `mainnet` and re-run your component's `just` task. Public networks also require a [Demeter](https://demeter.run) API key for that network (`DEMETER_API_KEY`) — set it alongside `CARDANO_NETWORK` in `.env`.

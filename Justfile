@@ -49,3 +49,8 @@ clean:
     just -f devnet/Justfile clean
     rm -f blueprint/plutus.json
     @echo '{{BOLD + GREEN}}✓ Clean complete{{NORMAL}}'
+
+# --- Frontend (preprod dApp, in off-chain/frontend) ---
+# Long-running dev server; not part of build/test aggregates.
+frontend:
+    @just -f off-chain/Justfile frontend

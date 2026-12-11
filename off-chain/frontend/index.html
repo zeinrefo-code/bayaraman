@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BayarAman — UMKM escrow on Cardano preprod</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 44rem; padding: 0 1rem; line-height: 1.45; }
+      section { border: 1px solid #ccc; border-radius: 0.75rem; padding: 1rem 1.25rem; margin: 1rem 0; }
+      label { display: block; margin: 0.6rem 0 0.2rem; font-weight: 600; }
+      input, select, textarea { width: 100%; padding: 0.45rem; box-sizing: border-box; }
+      button { margin-top: 0.8rem; padding: 0.55rem 1.1rem; cursor: pointer; }
+      code, .mono { word-break: break-all; font-size: 0.85em; }
+      #log { white-space: pre-wrap; background: #111; color: #eee; padding: 1rem; border-radius: 0.75rem; min-height: 4rem; }
+    </style>
+  </head>
+  <body>
+    <h1>BayarAman</h1>
+    <p>
+      Payment escrow for small businesses (UMKM) on Cardano <strong>preprod</strong>.
+      The buyer locks ada for an order; both parties release it to the seller on
+      delivery, both can cancel for a refund, and after the deadline the buyer
+      can always refund alone. Escrow script:
+      <code id="escrow-address"></code>
+    </p>
+
+    <section>
+      <h2>1. Connect</h2>
+      <label for="provider-key">Preprod provider key (Blockfrost project id or Demeter key)</label>
+      <input id="provider-key" type="password" placeholder="preprod…" autocomplete="off" />
+      <label for="wallet-name">CIP-30 wallet (set to preprod)</label>
+      <select id="wallet-name"></select>
+      <button id="connect">Connect wallet</button>
+      <p class="mono" id="wallet-address"></p>
+    </section>
+
+    <section>
+      <h2>2. Lock escrow (buyer)</h2>
+      <label for="lock-seller">Seller address (addr_test…)</label>
+      <input id="lock-seller" placeholder="addr_test1…" />
+      <label for="lock-amount">Amount (ada)</label>
+      <input id="lock-amount" type="number" min="2" step="0.1" value="10" />
+      <label for="lock-deadline">Deadline (refund unlocks after this)</label>
+      <input id="lock-deadline" type="datetime-local" />
+      <label for="lock-ref">Order reference</label>
+      <input id="lock-ref" placeholder="invoice-001" />
+      <button id="lock">Lock ada</button>
+    </section>
+
+    <section>
+      <h2>3. Settle escrow</h2>
+      <p>
+        Release and mutual cancel need <em>both</em> parties' signatures: build
+        here, sign partially, send the signed transaction hex to the other
+        party, and let them sign and submit it. Timeout refund needs only the
+        buyer, after the deadline.
+      </p>
+      <label for="settle-tx">Escrow lock transaction hash</label>
+      <input id="settle-tx" placeholder="64 hex chars" />
+      <label for="settle-index">Output index of the escrow UTxO</label>
+      <input id="settle-index" type="number" min="0" value="0" />
+      <label for="settle-buyer">Buyer address</label>
+      <input id="settle-buyer" placeholder="addr_test1…" />
+      <label for="settle-seller">Seller address</label>
+      <input id="settle-seller" placeholder="addr_test1…" />
+      <label for="settle-deadline">Deadline used at lock time</label>
+      <input id="settle-deadline" type="datetime-local" />
+      <label for="settle-ref">Order reference used at lock time</label>
+      <input id="settle-ref" placeholder="invoice-001" />
+      <label for="settle-action">Action</label>
+      <select id="settle-action">
+        <option value="release">Release to seller (both sign)</option>
+        <option value="cancel">Mutual cancel, refund buyer (both sign)</option>
+        <option value="refund">Timeout refund to buyer (buyer only, after deadline)</option>
+      </select>
+      <button id="settle-build">Build + sign (partial)</button>
+      <label for="signed-tx">Signed transaction hex (share with the other party)</label>
+      <textarea id="signed-tx" rows="4"></textarea>
+      <button id="settle-cosign">Co-sign + submit</button>
+    </section>
+
+    <h2>Log</h2>
+    <div id="log"></div>
+    <script type="module" src="/main.ts"></script>
+  </body>
+</html>
